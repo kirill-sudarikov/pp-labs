@@ -2,3 +2,4 @@ build/
 .venv/
 data/
 benchmark_results.csv
+compile_commands.json
