@@ -1,241 +1,85 @@
-.\lab-5.exe -t 3
-[mandelbrot serial]: [431.856] ms
-Wrote image file mandelbrot-serial.ppm
-[Thread 0]: 86.188 ms
-[Thread 2]: 85.932 ms
-[Thread 1]: 264.845 ms
-[Thread 0]: 85.310 ms
-[Thread 2]: 85.557 ms
-[Thread 1]: 264.210 ms
-[Thread 0]: 85.798 ms
-[Thread 2]: 87.415 ms
-[Thread 1]: 264.072 ms
-[Thread 0]: 86.368 ms
-[Thread 2]: 87.140 ms
-[Thread 1]: 264.901 ms
-[Thread 2]: 86.671 ms
-[Thread 0]: 86.994 ms
-[Thread 1]: 267.059 ms
-[mandelbrot thread]: [264.453] ms
-Wrote image file mandelbrot-thread.ppm
-(1.63x speedup from 3 threads)
+# Лабораторная работа №5: Параллельная генерация фрактала Мандельброта с помощью std::thread
 
-.\lab-5.exe -t 2
-[mandelbrot serial]: [424.106] ms
-Wrote image file mandelbrot-serial.ppm
-[Thread 0]: 223.235 ms
-[Thread 1]: 224.327 ms
-[Thread 0]: 216.568 ms
-[Thread 1]: 217.449 ms
-[Thread 0]: 218.542 ms
-[Thread 1]: 219.572 ms
-[Thread 0]: 216.749 ms
-[Thread 1]: 217.371 ms
-[Thread 0]: 220.992 ms
-[Thread 1]: 222.940 ms
-[mandelbrot thread]: [217.691] ms
-Wrote image file mandelbrot-thread.ppm
-(1.95x speedup from 2 threads)
+## 1. Цель работы
 
-.\lab-5.exe -t 4
-[mandelbrot serial]: [428.561] ms
-Wrote image file mandelbrot-serial.ppm
-[Thread 0]: 41.099 ms
-[Thread 3]: 41.043 ms
-[Thread 1]: 177.005 ms
-[Thread 2]: 177.746 ms
-[Thread 3]: 41.476 ms
-[Thread 0]: 42.529 ms
-[Thread 1]: 180.692 ms
-[Thread 2]: 180.866 ms
-[Thread 3]: 41.102 ms
-[Thread 0]: 42.402 ms
-[Thread 2]: 177.225 ms
-[Thread 1]: 178.146 ms
-[Thread 0]: 42.837 ms
-[Thread 3]: 43.132 ms
-[Thread 1]: 177.113 ms
-[Thread 2]: 179.137 ms
-[Thread 0]: 41.088 ms
-[Thread 3]: 41.098 ms
-[Thread 1]: 176.741 ms
-[Thread 2]: 177.361 ms
-[mandelbrot thread]: [177.739] ms
-Wrote image file mandelbrot-thread.ppm
-(2.41x speedup from 4 threads)
+Изучить принципы параллельного выполнения вычислений на многоядерном процессоре с использованием стандартной библиотеки потоков C++ `std::thread`, исследовать влияние балансировки нагрузки и технологии одновременной многопоточности (`SMT / Hyper-Threading`) на итоговое ускорение программы.
 
-.\lab-5.exe -t 5
-[mandelbrot serial]: [428.967] ms
-Wrote image file mandelbrot-serial.ppm
-[Thread 0]: 19.893 ms
-[Thread 4]: 19.025 ms
-[Thread 1]: 111.364 ms
-[Thread 3]: 114.806 ms
-[Thread 2]: 175.508 ms
-[Thread 0]: 18.855 ms
-[Thread 4]: 19.783 ms
-[Thread 1]: 111.463 ms
-[Thread 3]: 115.227 ms
-[Thread 2]: 176.556 ms
-[Thread 0]: 19.549 ms
-[Thread 4]: 20.172 ms
-[Thread 1]: 111.375 ms
-[Thread 3]: 117.282 ms
-[Thread 2]: 178.403 ms
-[Thread 0]: 19.046 ms
-[Thread 4]: 19.642 ms
-[Thread 1]: 111.358 ms
-[Thread 3]: 112.975 ms
-[Thread 2]: 174.610 ms
-[Thread 4]: 19.023 ms
-[Thread 0]: 19.852 ms
-[Thread 1]: 111.366 ms
-[Thread 3]: 111.789 ms
-[Thread 2]: 173.949 ms
-[mandelbrot thread]: [174.362] ms
-Wrote image file mandelbrot-thread.ppm
-(2.46x speedup from 5 threads)
+## 2. Реализация и результаты экспериментов
 
-.\lab-5.exe -t 6
-[mandelbrot serial]: [426.397] ms
-Wrote image file mandelbrot-serial.ppm
-[Thread 0]: 11.757 ms
-[Thread 5]: 12.516 ms
-[Thread 1]: 76.820 ms
-[Thread 4]: 77.922 ms
-[Thread 2]: 136.172 ms
-[Thread 3]: 136.023 ms
-[Thread 0]: 11.660 ms
-[Thread 5]: 13.651 ms
-[Thread 1]: 74.563 ms
-[Thread 4]: 75.637 ms
-[Thread 2]: 131.688 ms
-[Thread 3]: 132.062 ms
-[Thread 0]: 12.877 ms
-[Thread 5]: 13.030 ms
-[Thread 4]: 75.333 ms
-[Thread 1]: 77.166 ms
-[Thread 2]: 133.613 ms
-[Thread 3]: 136.058 ms
-[Thread 0]: 11.590 ms
-[Thread 5]: 11.777 ms
-[Thread 1]: 77.057 ms
-[Thread 4]: 77.283 ms
-[Thread 2]: 132.594 ms
-[Thread 3]: 133.004 ms
-[Thread 0]: 11.733 ms
-[Thread 5]: 11.905 ms
-[Thread 4]: 74.777 ms
-[Thread 1]: 77.015 ms
-[Thread 2]: 131.690 ms
-[Thread 3]: 134.388 ms
-[mandelbrot thread]: [132.638] ms
-Wrote image file mandelbrot-thread.ppm
-(3.21x speedup from 6 threads)
+### Этап 1. Пространственная блочная декомпозиция (Пункты 1–3)
 
-.\lab-5.exe -t 7
-[mandelbrot serial]: [426.022] ms
-Wrote image file mandelbrot-serial.ppm
-[Thread 0]: 9.023 ms
-[Thread 6]: 9.262 ms
-[Thread 1]: 50.674 ms
-[Thread 5]: 54.790 ms
-[Thread 2]: 99.742 ms
-[Thread 4]: 101.062 ms
-[Thread 3]: 129.045 ms
-[Thread 6]: 9.175 ms
-[Thread 0]: 10.129 ms
-[Thread 1]: 50.035 ms
-[Thread 5]: 52.823 ms
-[Thread 2]: 96.020 ms
-[Thread 4]: 99.088 ms
-[Thread 3]: 130.162 ms
-[Thread 0]: 8.681 ms
-[Thread 6]: 9.112 ms
-[Thread 1]: 49.306 ms
-[Thread 5]: 51.481 ms
-[Thread 2]: 97.956 ms
-[Thread 4]: 100.846 ms
-[Thread 3]: 127.508 ms
-[Thread 6]: 9.465 ms
-[Thread 0]: 9.614 ms
-[Thread 1]: 51.218 ms
-[Thread 5]: 52.339 ms
-[Thread 2]: 97.185 ms
-[Thread 4]: 98.633 ms
-[Thread 3]: 128.924 ms
-[Thread 6]: 9.774 ms
-[Thread 0]: 10.026 ms
-[Thread 1]: 50.236 ms
-[Thread 5]: 53.936 ms
-[Thread 2]: 95.164 ms
-[Thread 4]: 95.876 ms
-[Thread 3]: 128.531 ms
-[mandelbrot thread]: [127.856] ms
-Wrote image file mandelbrot-thread.ppm
-(3.33x speedup from 7 threads)
+На первом этапе изображение $1600 \times 1200$ пикселей было разбито по вертикали на $N$ непрерывных горизонтальных блоков, каждый из которых вычислялся отдельным потоком:
 
-.\lab-5.exe -t 8
-[mandelbrot serial]: [431.371] ms
-Wrote image file mandelbrot-serial.ppm
-[Thread 0]: 7.525 ms
-[Thread 7]: 8.112 ms
-[Thread 6]: 35.194 ms
-[Thread 1]: 36.271 ms
-[Thread 5]: 72.725 ms
-[Thread 2]: 75.096 ms
-[Thread 3]: 107.868 ms
-[Thread 4]: 108.472 ms
-[Thread 7]: 7.752 ms
-[Thread 0]: 7.963 ms
-[Thread 6]: 35.771 ms
-[Thread 1]: 37.307 ms
-[Thread 2]: 73.654 ms
-[Thread 5]: 80.889 ms
-[Thread 3]: 109.973 ms
-[Thread 4]: 117.895 ms
-[Thread 7]: 7.337 ms
-[Thread 0]: 7.862 ms
-[Thread 1]: 34.565 ms
-[Thread 6]: 37.004 ms
-[Thread 2]: 71.537 ms
-[Thread 5]: 73.817 ms
-[Thread 3]: 108.082 ms
-[Thread 4]: 108.525 ms
-[Thread 0]: 7.994 ms
-[Thread 7]: 8.029 ms
-[Thread 6]: 35.050 ms
-[Thread 1]: 36.315 ms
-[Thread 5]: 71.646 ms
-[Thread 2]: 72.892 ms
-[Thread 3]: 107.559 ms
-[Thread 4]: 108.960 ms
-[Thread 0]: 7.086 ms
-[Thread 7]: 7.095 ms
-[Thread 1]: 35.965 ms
-[Thread 6]: 36.876 ms
-[Thread 5]: 71.758 ms
-[Thread 2]: 72.264 ms
-[Thread 3]: 108.926 ms
-[Thread 4]: 108.934 ms
-[mandelbrot thread]: [108.960] ms
-Wrote image file mandelbrot-thread.ppm
-(3.96x speedup from 8 threads)
+```cpp
+int rowsPerThread = height / numThreads;
+```
 
-[mandelbrot serial]: [426.653] ms
-Wrote image file mandelbrot-serial.ppm
-[mandelbrot thread]: [57.900] ms
-Wrote image file mandelbrot-thread.ppm
-(7.37x speedup from 8 threads)
+| Количество потоков, $N$ | Время `mandelbrotSerial`, мс | Время `mandelbrotThread`, мс | Ускорение (Speedup) |
+| :---------------------- | :--------------------------- | :--------------------------- | :------------------ |
+| 1 (Serial)              | 428.561                      | 428.561                      | 1.00x               |
+| 2                       | 424.106                      | 217.691                      | 1.95x               |
+| 3                       | 431.856                      | 264.453                      | **1.63x**           |
+| 4                       | 428.561                      | 177.739                      | 2.41x               |
+| 5                       | 428.967                      | 174.362                      | 2.46x               |
+| 6                       | 426.397                      | 132.638                      | 3.21x               |
+| 7                       | 426.022                      | 127.856                      | 3.33x               |
+| 8                       | 431.371                      | 108.960                      | **3.96x**           |
 
-[mandelbrot serial]: [244.183] ms
-Wrote image file mandelbrot-serial.ppm
-[mandelbrot thread]: [34.912] ms
-Wrote image file mandelbrot-thread.ppm
-(6.99x speedup from 8 threads)
+_Таблица 1. Ускорение при блочном разбиении (View 1)_
 
-[mandelbrot serial]: [429.681] ms
-Wrote image file mandelbrot-serial.ppm
-[mandelbrot thread]: [57.044] ms
-Wrote image file mandelbrot-thread.ppm
-(7.53x speedup from 16 threads)
+**Анализ линейности и замеры времени работы потоков**
+
+![График зависимости ускорения от числа потоков](images/speedup_view1.png)
+
+_Рисунок 1. График зависимости ускорения от числа потоков_
+
+График не является линейным (на 8 потоках ускорение составило всего 3.96x вместо ожидаемых 7–8x). Наиболее показательный провал наблюдается при запуске на 3 потоках: ускорение падает до 1.63x (то есть 3 потока работают медленнее, чем 2 потока с результатом 1.95x).
+
+Для проверки гипотезы о дисбалансе нагрузки в функцию `workerThreadStart()` были добавлены таймеры `CycleTimer::currentSeconds()` для каждого потока.
+
+| Конфигурация | Крайние потоки (верх / низ изображения)        | Средние потоки (центр изображения)                                         |
+| :----------- | :--------------------------------------------- | :------------------------------------------------------------------------- |
+| 2 потока     | `Thread 0`: 216.568 мс, `Thread 1`: 217.371 мс | — _(нагрузка поделена симметрично)_                                        |
+| 3 потока     | `Thread 0`: 85.310 мс, `Thread 2`: 85.557 мс   | `Thread 1`: **264.072 мс** _(в 3 раза дольше)_                             |
+| 4 потока     | `Thread 0`: 41.088 мс, `Thread 3`: 41.043 мс   | `Thread 1`: **176.741 мс**, `Thread 2`: **177.225 мс**                     |
+| 8 потоков    | `Thread 0`: 7.086 мс, `Thread 7`: 7.095 мс     | `Thread 3`: **107.559 мс**, `Thread 4`: **108.472 мс** _(в 15 раз дольше)_ |
+
+_Таблица 2. Время работы отдельных потоков при блочной декомпозиции (View 1)_
+
+Вычислительная сложность каждого пикселя прямо пропорциональна его яркости. На ракурсе View 1 наиболее трудоёмкая центральная область множества Мандельброта расположена строго по центру изображения. При делении на 2 потока картинка делится пополам по оси симметрии, поэтому оба потока получают одинаковый объём работы. Однако при делении на 3 и более блоков центральная зона целиком попадает в средние потоки (Thread 1 при $N=3$; Thread 3 и Thread 4 при $N=8$), тогда как крайние потоки быстро просчитывают пустой тёмный фон (за 7–8 мс при $N=8$) и простаивают в ожидании завершения самого медленного потока.
+
+### Этап 2. Балансировка нагрузки методом чередования строк (Пункт 4)
+
+Для устранения дисбаланса нагрузки без использования примитивов синхронизации была применена статическая циклическая декомпозиция (`interleaving / round-robin`). Каждый поток с номером `threadId` обрабатывает строки с шагом `numThreads`:
+
+```cpp
+void workerThreadStart(WorkerArgs* const args) {
+    for (int row = args->threadId; row < args->height; row += args->numThreads) {
+        mandelbrotSerial(args->x0, args->y0, args->x1, args->y1, args->width, args->height, row, 1, args->maxIterations, args->output);
+    }
+}
+```
+
+Поскольку соседние строки изображения имеют практически одинаковую вычислительную сложность, трудоёмкая центральная область равномерно распределяется между всеми потоками, и все они завершают работу одновременно.
+
+| Ракурс | Метод декомпозиции   | Время `mandelbrotSerial`, мс | Время `mandelbrotThread`, мс | Ускорение (Speedup) |
+| :----- | :------------------- | :--------------------------- | :--------------------------- | :------------------ |
+| View 1 | Блочная декомпозиция | 431.371                      | 108.960                      | 3.96x               |
+| View 1 | Чередование строк    | 426.653                      | **57.900**                   | **7.37x**           |
+| View 2 | Чередование строк    | 244.183                      | **34.912**                   | **6.99x**           |
+
+_Таблица 3. Сравнение блочного метода и чередования строк на 8 потоках_
+
+### Этап 3. Масштабирование на 16 потоков (Пункт 5)
+
+При запуске оптимизированной версии с чередованием строк на 16 потоках (View 1) были получены следующие показатели:
+
+- Время `mandelbrotSerial`: 429.681 мс
+- Время `mandelbrotThread`: 57.044 мс
+- Ускорение: 7.53x
+
+**Вывод**: заметного прироста производительности по сравнению с 8 потоками (7.37x → 7.53x) не наблюдается. Вычислительные блоки и аппаратные потоки процессора (физические ядра и `SMT / Hyper-Threading`) полностью утилизируются уже при 8 потоках. Создание 16 программных потоков не добавляет новых физических исполнительных ресурсов — операционной системе приходится распределять 16 потоков по тем же аппаратным контекстам с дополнительными затратами на планирование и переключение контекста.
+
+## 3. Общий вывод
+
+Эффективность параллельной программы определяется временем выполнения самого нагруженного потока. При пространственной неравномерности вычислительной сложности данных (как в рассматриваемой задаче) блочное разбиение приводит к простою крайних потоков и низкой масштабируемости. Выбор стратегии распараллеливания должен учитывать специфику обрабатываемых данных. Так, в нашем случае переход к циклическому чередованию строк позволил статически выровнять нагрузку без затрат на синхронизацию и повысить итоговое ускорение почти в два раза — до 7.37x.
